@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Routeforge</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="layout">
+    <section class="panel">
+      <h1>Routeforge</h1>
+      <p>Vehicle routing optimizer with clustering and 2-opt refinement for last-mile delivery plans.</p>
+
+      <label>
+        Stops
+        <input id="stops" type="range" min="20" max="260" step="5" value="85" />
+        <span id="stopsValue" class="value"></span>
+      </label>
+
+      <label>
+        Vehicle Count
+        <input id="vehicles" type="range" min="2" max="14" value="6" />
+        <span id="vehiclesValue" class="value"></span>
+      </label>
+
+      <label>
+        Optimization Passes
+        <input id="passes" type="range" min="10" max="250" step="5" value="80" />
+        <span id="passesValue" class="value"></span>
+      </label>
+
+      <label>
+        Traffic Variance
+        <input id="traffic" type="range" min="0" max="1" step="0.05" value="0.35" />
+        <span id="trafficValue" class="value"></span>
+      </label>
+
+      <div class="actions">
+        <button id="regenerate">Regenerate Stops</button>
+        <button id="optimize">Optimize Routes</button>
+      </div>
+
+      <article id="metrics" class="card"></article>
+    </section>
+
+    <section class="workspace">
+      <canvas id="map"></canvas>
+      <canvas id="history"></canvas>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
